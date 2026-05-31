@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vinee&amp;co — Mumbai Real Estate</title>
+  <meta name="description" content="Vinee&co — Mumbai, Navi Mumbai &amp; Thane's trusted real estate channel partner."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><rect width='44' height='44' rx='10' fill='%23b07d2a'/><path d='M4.5 7L14 7L18.5 31L9 31Z' fill='white'/><path d='M30 7L39.5 7L35 31L25.5 31Z' fill='white'/></svg>"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>body{margin:0;padding:0;} #root{min-height:100vh;}</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useMemo } = React;
+
+    function VineeLogo({ size = 36 }) {
+      return (
+        <svg width={size} height={size} viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" rx="10" fill="#b07d2a"/>
+          <path d="M4.5 7 L14 7 L18.5 31 L9 31 Z" fill="white"/>
+          <path d="M30 7 L39.5 7 L35 31 L25.5 31 Z" fill="white"/>
+          <path d="M18.5 31 Q22 27.5 25.5 31" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round"/>
+          <rect x="7" y="11" width="3.5" height="2" rx="0.6" fill="#b07d2a"/>
+          <rect x="8" y="17" width="3" height="2" rx="0.6" fill="#b07d2a"/>
+          <rect x="9" y="23" width="2.5" height="2" rx="0.6" fill="#b07d2a"/>
+          <rect x="33.5" y="11" width="3.5" height="2" rx="0.6" fill="#b07d2a"/>
+          <rect x="33" y="17" width="3" height="2" rx="0.6" fill="#b07d2a"/>
+          <rect x="32.5" y="23" width="2.5" height="2" rx="0.6" fill="#b07d2a"/>
+          <rect x="5.5" y="7" width="8.5" height="1.5" rx="0.5" fill="#e8b86d"/>
+          <rect x="30" y="7" width="8.5" height="1.5" rx="0.5" fill="#e8b86d"/>
+        </svg>
+      );
+    }
+
+    const GRADIENTS = [
+      'linear-gradient(135deg,#667eea,#764ba2)',
+      'linear-gradient(135deg,#f093fb,#f5576c)',
+      'linear-gradient(135deg,#4facfe,#00c6ff)',
+      'linear-gradient(135deg,#43e97b,#38f9d7)',
+      'linear-gradient(135deg,#fa709a,#fee140)',
+      'linear-gradient(135deg,#a18cd1,#fbc2eb)',
+      'linear-gradient(135deg,#fccb90,#d57eeb)',
+      'linear-gradient(135deg,#ff9a9e,#fad0c4)',
+      'linear-gradient(135deg,#a1c4fd,#c2e9fb)',
+      'linear-gradient(135deg,#fd7b1b,#f7971e)',
+      'linear-gradient(135deg,#30cfd0,#330867)',
+      'linear-gradient(135deg,#92fe9d,#00c9ff)',
+    ];
+
+    const PROPERTIES = [
+      { id:1, title:'Sea-View 3BHK Luxury Apartment', type:'Apartment', bhk:3, location:'Worli, Mumbai', area:1850, price:45000000, priceDisplay:'₹4.5 Cr', status:'New Launch', possession:'Dec 2025', builder:'Lodha Group', amenities:['Pool','Gym','Parking','Concierge'], facing:'Sea-facing' },
+      { id:2, title:'Premium 2BHK Flat', type:'Flat', bhk:2, location:'Bandra West, Mumbai', area:1100, price:28000000, priceDisplay:'₹2.8 Cr', status:'Ready to Move', possession:'Immediate', builder:'Raheja Developers', amenities:['Gym','Parking','Security'], facing:'East' },
+      { id:3, title:'Spacious 4BHK Builder Floor', type:'Builder Floor', bhk:4, location:'Andheri West, Mumbai', area:2200, price:32000000, priceDisplay:'₹3.2 Cr', status:'Resale', possession:'Immediate', builder:'Independent', amenities:['Parking','Terrace','Security'], facing:'West' },
+      { id:4, title:'Luxury 5BHK Villa', type:'Villa', bhk:5, location:'Juhu, Mumbai', area:5500, price:120000000, priceDisplay:'₹12 Cr', status:'New Launch', possession:'Jun 2026', builder:'Hiranandani Developers', amenities:['Private Pool','Gym','Garden','Parking'], facing:'North' },
+      { id:5, title:'Cozy 1BHK Smart Apartment', type:'Apartment', bhk:1, location:'Powai, Mumbai', area:650, price:9500000, priceDisplay:'₹95 L', status:'Under Construction', possession:'Mar 2026', builder:'Rustomjee', amenities:['Gym','Parking'], facing:'East' },
+      { id:6, title:'Modern 3BHK Flat', type:'Flat', bhk:3, location:'Lower Parel, Mumbai', area:1650, price:51000000, priceDisplay:'₹5.1 Cr', status:'Ready to Move', possession:'Immediate', builder:'Peninsula Land', amenities:['Pool','Gym','Parking','Clubhouse'], facing:'South' },
+      { id:7, title:'Heritage Bungalow', type:'Bungalow', bhk:6, location:'Pali Hill, Bandra', area:8000, price:280000000, priceDisplay:'₹28 Cr', status:'Resale', possession:'Immediate', builder:'Independent', amenities:['Garden','Parking','Staff Quarters'], facing:'North-East' },
+      { id:8, title:'Affordable 2BHK Apartment', type:'Apartment', bhk:2, location:'Thane West', area:900, price:6800000, priceDisplay:'₹68 L', status:'New Launch', possession:'Sep 2026', builder:'Kalpataru', amenities:['Gym','Parking','Kids Park'], facing:'East' },
+      { id:9, title:'Ultra-Luxury 5BHK Penthouse', type:'Apartment', bhk:5, location:'Worli, Mumbai', area:7200, price:180000000, priceDisplay:'₹18 Cr', status:'Under Construction', possession:'Dec 2025', builder:'Oberoi Realty', amenities:['Private Pool','Private Gym','Terrace','Concierge'], facing:'Sea-facing' },
+      { id:10, title:'Contemporary 3BHK Villa', type:'Villa', bhk:3, location:'Kharghar, Navi Mumbai', area:2800, price:18000000, priceDisplay:'₹1.8 Cr', status:'Ready to Move', possession:'Immediate', builder:'Paradise Group', amenities:['Garden','Parking','Community Pool'], facing:'East' },
+      { id:11, title:'Smart 2BHK Flat', type:'Flat', bhk:2, location:'Malad West, Mumbai', area:850, price:8500000, priceDisplay:'₹85 L', status:'Resale', possession:'Immediate', builder:'Omkar Realtors', amenities:['Gym','Parking','Security'], facing:'West' },
+      { id:12, title:'Premium 4BHK Apartment', type:'Apartment', bhk:4, location:'Goregaon East, Mumbai', area:2100, price:21000000, priceDisplay:'₹2.1 Cr', status:'New Launch', possession:'Jun 2026', builder:'Godrej Properties', amenities:['Pool','Gym','Kids Zone','Parking'], facing:'North' },
+    ];
+
+    const LEADS = [
+      { id:1, name:'Rahul Sharma', phone:'+91 98200 11234', interest:'Worli 3BHK Sea-View', budget:'₹4–5 Cr', status:'Hot', date:'24 May 2026' },
+      { id:2, name:'Priya Mehta', phone:'+91 87654 32100', interest:'Bandra 2BHK Flat', budget:'₹2–3 Cr', status:'Warm', date:'23 May 2026' },
+      { id:3, name:'Amit Patel', phone:'+91 99876 54321', interest:'Thane 2BHK Apartment', budget:'₹60–80 L', status:'Cold', date:'22 May 2026' },
+      { id:4, name:'Sunita Joshi', phone:'+91 91234 56789', interest:'Juhu Villa', budget:'₹10–15 Cr', status:'Hot', date:'21 May 2026' },
+      { id:5, name:'Vikram Singh', phone:'+91 80012 34567', interest:'Powai 1BHK', budget:'₹90–110 L', status:'Warm', date:'20 May 2026' },
+    ];
+
+    function statusColor(s) {
+      return { 'New Launch':'#7c3aed','Ready to Move':'#059669','Under Construction':'#d97706','Resale':'#2563eb' }[s] || '#64748b';
+    }
+    function statusBg(s) {
+      return { 'New Launch':'#ede9fe','Ready to Move':'#d1fae5','Under Construction':'#fef3c7','Resale':'#dbeafe' }[s] || '#f1f5f9';
+    }
+    function leadColor(s) {
+      return { Hot:{ bg:'#fee2e2', c:'#b91c1c' }, Warm:{ bg:'#fef3c7', c:'#92400e' }, Cold:{ bg:'#f0fdf4', c:'#166534' } }[s] || {};
+    }
+
+    function App() {
+      const [view, setView] = useState('portal');
+      const [selected, setSelected] = useState(null);
+      const [showAdd, setShowAdd] = useState(false);
+      const [search, setSearch] = useState('');
+      const [filters, setFilters] = useState({ type:'All', bhk:'All', status:'All' });
+      const [listings, setListings] = useState(PROPERTIES);
+      const [form, setForm] = useState({ title:'', type:'Apartment', bhk:2, location:'', area:'', price:'', status:'New Launch', possession:'', builder:'' });
+      const [enquireModal, setEnquireModal] = useState(null);
+      const [enquireForm, setEnquireForm] = useState({ name:'', phone:'', message:'' });
+      const [enquireSuccess, setEnquireSuccess] = useState(false);
+
+      const filtered = useMemo(() => listings.filter(p => {
+        const q = search.toLowerCase();
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.location.toLowerCase().includes(q) || p.type.toLowerCase().includes(q);
+        const matchType = filters.type === 'All' || p.type === filters.type;
+        const matchBhk = filters.bhk === 'All' || p.bhk === +filters.bhk;
+        const matchStatus = filters.status === 'All' || p.status === filters.status;
+        return matchQ && matchType && matchBhk && matchStatus;
+      }), [listings, search, filters]);
+
+      function addListing() {
+        if (!form.title || !form.location) return;
+        const p = parseInt(form.price) || 0;
+        const disp = p >= 10000000 ? `₹${(p/10000000).toFixed(1)} Cr` : `₹${(p/100000).toFixed(0)} L`;
+        setListings(prev => [...prev, { ...form, id:Date.now(), price:p, priceDisplay:disp, amenities:[], facing:'East', bhk:+form.bhk }]);
+        setShowAdd(false);
+        setForm({ title:'', type:'Apartment', bhk:2, location:'', area:'', price:'', status:'New Launch', possession:'', builder:'' });
+      }
+
+      function submitEnquire() {
+        setEnquireSuccess(true);
+        setTimeout(() => { setEnquireSuccess(false); setEnquireModal(null); setEnquireForm({ name:'', phone:'', message:'' }); }, 2200);
+      }
+
+      const propGrad = (id) => GRADIENTS[(listings.findIndex(p => p.id === id)) % GRADIENTS.length];
+
+      return (
+        <div style={{ fontFamily:"'Nunito Sans','Segoe UI',sans-serif", background:'#f5f3ef', minHeight:'100vh' }}>
+          <style>{`
+            @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&display=swap');
+            *{box-sizing:border-box;margin:0;padding:0}
+            .pcard{transition:transform .22s,box-shadow .22s;cursor:pointer}
+            .pcard:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(0,0,0,.13)}
+            .fchip{border:1.5px solid #ddd;padding:5px 13px;border-radius:20px;cursor:pointer;font-size:12.5px;background:white;color:#475569;transition:all .18s;white-space:nowrap}
+            .fchip:hover{border-color:#aaa}
+            .fchip.on{border-color:#b07d2a;background:#fef3c7;color:#78490a;font-weight:600}
+            .btn-gold{background:#b07d2a;color:white;border:none;padding:10px 22px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;transition:background .18s;font-family:inherit}
+            .btn-gold:hover{background:#8a5e1a}
+            .btn-dark{background:#0f172a;color:white;border:none;padding:10px 22px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;transition:background .18s}
+            .btn-dark:hover{background:#1e293b}
+            .overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:300;display:flex;align-items:center;justify-content:center;padding:1rem}
+            input,select,textarea{font-family:inherit}
+            input:focus,select:focus,textarea:focus{outline:2px solid #b07d2a;outline-offset:1px}
+            ::-webkit-scrollbar{width:6px;height:6px}
+            ::-webkit-scrollbar-track{background:#f1f1f1}
+            ::-webkit-scrollbar-thumb{background:#ccc;border-radius:6px}
+            .nav-tab{padding:7px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;font-family:inherit}
+            .stat-card{background:white;border-radius:12px;padding:18px 20px;border:1px solid #e8e4dc}
+          `}</style>
+
+          {/* HEADER */}
+          <header style={{ background:'#0f172a', padding:'0 24px', display:'flex', alignItems:'center', justifyContent:'space-between', height:62, position:'sticky', top:0, zIndex:100, boxShadow:'0 2px 12px rgba(0,0,0,.3)' }}>
+            <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+              <VineeLogo size={38} />
+              <div>
+                <span style={{ color:'white', fontFamily:"'Cormorant Garamond',serif", fontSize:21, fontWeight:700, letterSpacing:.3 }}>Vinee&amp;co</span>
+                <span style={{ color:'#94a3b8', fontSize:11, marginLeft:6 }}>Mumbai · Navi Mumbai · Thane</span>
+              </div>
+            </div>
+            <nav style={{ display:'flex', gap:4, flexWrap:'wrap' }}>
+              <button className="nav-tab" onClick={() => setView('portal')} style={{ background:view==='portal'?'#b07d2a':'transparent', color:view==='portal'?'white':'#94a3b8' }}>🏠 Property Portal</button>
+              <button className="nav-tab" onClick={() => setView('dashboard')} style={{ background:view==='dashboard'?'#b07d2a':'transparent', color:view==='dashboard'?'white':'#94a3b8' }}>📊 Partner Dashboard</button>
+            </nav>
+          </header>
+
+          {/* ── PORTAL VIEW ── */}
+          {view === 'portal' && (<>
+            <div style={{ background:'linear-gradient(160deg,#0f172a 0%,#1a3a5c 60%,#1e3a5f 100%)', padding:'48px 24px 40px', textAlign:'center' }}>
+              <div style={{ display:'inline-block', background:'rgba(176,125,42,.18)', border:'1px solid rgba(176,125,42,.4)', padding:'4px 16px', borderRadius:20, marginBottom:14 }}>
+                <span style={{ color:'#e8b86d', fontSize:12, fontWeight:600, letterSpacing:1.5, textTransform:'uppercase' }}>Mumbai · Navi Mumbai · Thane's Trusted Channel Partner</span>
+              </div>
+              <h1 style={{ fontFamily:"'Cormorant Garamond',serif", color:'white', fontSize:'clamp(26px,5vw,48px)', fontWeight:700, lineHeight:1.15, marginBottom:10 }}>
+                Find Your Dream Property<br/>
+                <em style={{ fontWeight:400, fontSize:'0.75em', color:'#94b8d4' }}>in Mumbai, Navi Mumbai &amp; Thane</em>
+              </h1>
+              <p style={{ color:'#7ea8c9', fontSize:14, marginBottom:28 }}>Apartments · Flats · Builder Floors · Villas · Bungalows</p>
+              <div style={{ maxWidth:560, margin:'0 auto 24px', display:'flex', gap:8, background:'white', padding:7, borderRadius:12, boxShadow:'0 4px 20px rgba(0,0,0,.2)' }}>
+                <span style={{ padding:'8px 12px', fontSize:16, color:'#94a3b8' }}>🔍</span>
+                <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search Mumbai, Navi Mumbai, Thane — locality, project, type..." style={{ flex:1, border:'none', outline:'none', fontSize:14, color:'#1e293b' }} />
+                <button className="btn-gold" style={{ borderRadius:8, padding:'8px 18px' }}>Search</button>
+              </div>
+              <div style={{ display:'flex', gap:32, justifyContent:'center', flexWrap:'wrap' }}>
+                {[['48+','Active Listings'],['₹65L–28Cr','Price Range'],['25+','Prime Localities'],['5★','Certified Partner']].map(([v,l]) => (
+                  <div key={l} style={{ textAlign:'center' }}>
+                    <div style={{ color:'#e8b86d', fontWeight:700, fontSize:18, fontFamily:"'Cormorant Garamond',serif" }}>{v}</div>
+                    <div style={{ color:'#64748b', fontSize:11, marginTop:2 }}>{l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Filters */}
+            <div style={{ background:'white', borderBottom:'1px solid #e8e4dc', padding:'10px 24px', display:'flex', gap:8, flexWrap:'wrap', alignItems:'center', overflowX:'auto' }}>
+              <span style={{ fontSize:12, color:'#94a3b8', fontWeight:600, whiteSpace:'nowrap', paddingRight:4 }}>TYPE</span>
+              {['All','Apartment','Flat','Builder Floor','Villa','Bungalow'].map(t => (
+                <button key={t} className={`fchip${filters.type===t?' on':''}`} onClick={() => setFilters(f=>({...f,type:t}))}>{t}</button>
+              ))}
+              <div style={{ width:1, height:20, background:'#e2e8f0', margin:'0 4px' }} />
+              <span style={{ fontSize:12, color:'#94a3b8', fontWeight:600, whiteSpace:'nowrap' }}>BHK</span>
+              {['All','1','2','3','4','5+'].map(b => (
+                <button key={b} className={`fchip${filters.bhk===b?' on':''}`} onClick={() => setFilters(f=>({...f,bhk:b}))}>{b==='All'?'Any':b+' BHK'}</button>
+              ))}
+              <div style={{ width:1, height:20, background:'#e2e8f0', margin:'0 4px' }} />
+              <span style={{ fontSize:12, color:'#94a3b8', fontWeight:600, whiteSpace:'nowrap' }}>STATUS</span>
+              {['All','New Launch','Ready to Move','Under Construction','Resale'].map(s => (
+                <button key={s} className={`fchip${filters.status===s?' on':''}`} onClick={() => setFilters(f=>({...f,status:s}))}>{s}</button>
+              ))}
+            </div>
+
+            <div style={{ padding:'14px 24px 6px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+              <span style={{ fontSize:13, color:'#64748b' }}><strong style={{ color:'#1e293b' }}>{filtered.length}</strong> properties found across Mumbai, Navi Mumbai &amp; Thane</span>
+              <select style={{ fontSize:12, border:'1px solid #ddd', borderRadius:8, padding:'5px 10px', color:'#475569', background:'white', cursor:'pointer' }}>
+                <option>Sort: Relevance</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+                <option>Newest First</option>
+              </select>
+            </div>
+
+            {/* Property Grid */}
+            <div style={{ padding:'8px 24px 32px', display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))', gap:18 }}>
+              {filtered.length === 0 && (
+                <div style={{ gridColumn:'1/-1', textAlign:'center', padding:'60px 0', color:'#94a3b8' }}>
+                  <div style={{ fontSize:40, marginBottom:12 }}>🏚</div>
+                  <p style={{ fontSize:16, fontWeight:600, color:'#475569' }}>No properties match your filters</p>
+                  <p style={{ fontSize:13, marginTop:6 }}>Try adjusting your search or filters above</p>
+                </div>
+              )}
+              {filtered.map((p, i) => (
+                <div key={p.id} className="pcard" onClick={() => setSelected(p)} style={{ background:'white', borderRadius:14, overflow:'hidden', border:'1px solid #e8e4dc' }}>
+                  <div style={{ height:158, background:GRADIENTS[i%GRADIENTS.length], position:'relative', display:'flex', alignItems:'flex-end', padding:12 }}>
+                    <span style={{ background:statusColor(p.status), color:'white', fontSize:11, padding:'3px 9px', borderRadius:6, fontWeight:700 }}>{p.status}</span>
+                    <span style={{ position:'absolute', top:12, right:12, background:'rgba(0,0,0,.38)', color:'white', fontSize:11, padding:'3px 8px', borderRadius:6 }}>{p.type}</span>
+                    {p.facing && p.facing.includes('Sea') && <span style={{ position:'absolute', top:12, left:12, background:'rgba(14,165,233,.8)', color:'white', fontSize:10, padding:'2px 7px', borderRadius:6, fontWeight:600 }}>🌊 {p.facing}</span>}
+                  </div>
+                  <div style={{ padding:'14px 16px 16px' }}>
+                    <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:5, gap:8 }}>
+                      <h3 style={{ fontSize:13.5, fontWeight:700, color:'#1e293b', lineHeight:1.35, flex:1 }}>{p.title}</h3>
+                      <span style={{ fontSize:15, fontWeight:800, color:'#b07d2a', whiteSpace:'nowrap' }}>{p.priceDisplay}</span>
+                    </div>
+                    <p style={{ fontSize:12, color:'#64748b', marginBottom:9 }}>📍 {p.location}</p>
+                    <div style={{ display:'flex', gap:10, fontSize:11.5, color:'#475569', marginBottom:12, flexWrap:'wrap' }}>
+                      <span style={{ background:'#f1f5f9', padding:'3px 8px', borderRadius:5 }}>🛏 {p.bhk} BHK</span>
+                      <span style={{ background:'#f1f5f9', padding:'3px 8px', borderRadius:5 }}>📐 {p.area} sq.ft</span>
+                      <span style={{ background:'#f1f5f9', padding:'3px 8px', borderRadius:5 }}>🗓 {p.possession}</span>
+                    </div>
+                    <div style={{ display:'flex', gap:7 }}>
+                      <button onClick={e => { e.stopPropagation(); setSelected(p); }} className="btn-dark" style={{ flex:1, padding:'8px 0', fontSize:12, borderRadius:8 }}>View Details</button>
+                      <button onClick={e => { e.stopPropagation(); setEnquireModal(p); }} className="btn-gold" style={{ flex:1, padding:'8px 0', fontSize:12, borderRadius:8 }}>Enquire</button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>)}
+
+          {/* ── DASHBOARD VIEW ── */}
+          {view === 'dashboard' && (
+            <div style={{ padding:'28px 24px', maxWidth:1200, margin:'0 auto' }}>
+              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:24, flexWrap:'wrap', gap:12 }}>
+                <div>
+                  <h2 style={{ fontFamily:"'Cormorant Garamond',serif", fontSize:30, color:'#0f172a', fontWeight:700, lineHeight:1 }}>Partner Dashboard</h2>
+                  <p style={{ fontSize:13, color:'#94a3b8', marginTop:5 }}>Vinee&amp;co · Mumbai · Navi Mumbai · Thane</p>
+                </div>
+                <button className="btn-gold" onClick={() => setShowAdd(true)}>＋ Add New Listing</button>
+              </div>
+
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(170px,1fr))', gap:14, marginBottom:26 }}>
+                {[
+                  { label:'Total Listings', val:listings.length, icon:'🏢', color:'#3b82f6' },
+                  { label:'New Launches', val:listings.filter(l=>l.status==='New Launch').length, icon:'🚀', color:'#7c3aed' },
+                  { label:'Ready to Move', val:listings.filter(l=>l.status==='Ready to Move').length, icon:'✅', color:'#059669' },
+                  { label:'Under Construction', val:listings.filter(l=>l.status==='Under Construction').length, icon:'🔨', color:'#d97706' },
+                  { label:'Resale', val:listings.filter(l=>l.status==='Resale').length, icon:'🔄', color:'#2563eb' },
+                  { label:'Total Leads', val:LEADS.length, icon:'👥', color:'#0891b2' },
+                  { label:'Hot Leads', val:LEADS.filter(l=>l.status==='Hot').length, icon:'🔥', color:'#dc2626' },
+                ].map(s => (
+                  <div key={s.label} className="stat-card">
+                    <div style={{ fontSize:24, marginBottom:8 }}>{s.icon}</div>
+                    <div style={{ fontSize:28, fontWeight:700, color:s.color, fontFamily:"'Cormorant Garamond',serif" }}>{s.val}</div>
+                    <div style={{ fontSize:12, color:'#64748b', marginTop:3 }}>{s.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display:'grid', gridTemplateColumns:'1fr', gap:20 }}>
+                <div style={{ background:'white', borderRadius:14, border:'1px solid #e8e4dc', overflow:'hidden' }}>
+                  <div style={{ padding:'16px 20px', borderBottom:'1px solid #e8e4dc', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                    <h3 style={{ fontSize:16, fontWeight:700, color:'#0f172a' }}>Active Listings</h3>
+                    <span style={{ fontSize:12, color:'#94a3b8', background:'#f1f5f9', padding:'3px 10px', borderRadius:10 }}>{listings.length} total</span>
+                  </div>
+                  <div style={{ overflowX:'auto' }}>
+                    <table style={{ width:'100%', borderCollapse:'collapse', fontSize:13 }}>
+                      <thead>
+                        <tr style={{ background:'#f8f7f4' }}>
+                          {['Property','Type','Location','Price','Status','Action'].map(h => (
+                            <th key={h} style={{ padding:'9px 14px', textAlign:'left', color:'#94a3b8', fontWeight:600, fontSize:11, borderBottom:'1px solid #e8e4dc', whiteSpace:'nowrap', textTransform:'uppercase', letterSpacing:.6 }}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {listings.map(p => (
+                          <tr key={p.id} style={{ borderBottom:'1px solid #f5f3ef' }}>
+                            <td style={{ padding:'10px 14px', maxWidth:180 }}>
+                              <div style={{ fontWeight:600, color:'#1e293b', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap', fontSize:13 }}>{p.title}</div>
+                              <div style={{ color:'#94a3b8', fontSize:11, marginTop:2 }}>{p.bhk} BHK · {p.area} sq.ft</div>
+                            </td>
+                            <td style={{ padding:'10px 14px', color:'#475569', whiteSpace:'nowrap' }}>{p.type}</td>
+                            <td style={{ padding:'10px 14px', color:'#475569', maxWidth:130 }}>
+                              <div style={{ overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.location}</div>
+                            </td>
+                            <td style={{ padding:'10px 14px', fontWeight:700, color:'#b07d2a', whiteSpace:'nowrap' }}>{p.priceDisplay}</td>
+                            <td style={{ padding:'10px 14px' }}>
+                              <span style={{ background:statusBg(p.status), color:statusColor(p.status), fontSize:11, padding:'3px 9px', borderRadius:6, fontWeight:600, whiteSpace:'nowrap' }}>{p.status}</span>
+                            </td>
+                            <td style={{ padding:'10px 14px' }}>
+                              <button onClick={() => setListings(prev => prev.filter(l => l.id !== p.id))} style={{ fontSize:11, color:'#dc2626', border:'1px solid #fecaca', background:'white', padding:'4px 11px', borderRadius:6, cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>Remove</button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div style={{ background:'white', borderRadius:14, border:'1px solid #e8e4dc', overflow:'hidden' }}>
+                  <div style={{ padding:'16px 20px', borderBottom:'1px solid #e8e4dc', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                    <h3 style={{ fontSize:16, fontWeight:700, color:'#0f172a' }}>Recent Leads</h3>
+                    <span style={{ fontSize:12, color:'#94a3b8', background:'#f1f5f9', padding:'3px 10px', borderRadius:10 }}>{LEADS.length} leads</span>
+                  </div>
+                  <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))' }}>
+                    {LEADS.map((l) => {
+                      const lc = leadColor(l.status);
+                      return (
+                        <div key={l.id} style={{ padding:'14px 18px', borderBottom:'1px solid #f5f3ef', borderRight:'1px solid #f5f3ef' }}>
+                          <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:5 }}>
+                            <span style={{ fontWeight:700, fontSize:14, color:'#1e293b' }}>{l.name}</span>
+                            <span style={{ fontSize:11, padding:'3px 9px', borderRadius:10, fontWeight:700, background:lc.bg, color:lc.c }}>{l.status}</span>
+                          </div>
+                          <p style={{ fontSize:12, color:'#475569', marginBottom:3 }}>🏠 {l.interest} · {l.budget}</p>
+                          <div style={{ display:'flex', justifyContent:'space-between' }}>
+                            <p style={{ fontSize:11, color:'#94a3b8' }}>📞 {l.phone}</p>
+                            <p style={{ fontSize:11, color:'#94a3b8' }}>{l.date}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div style={{ padding:'14px 18px', borderTop:'1px solid #e8e4dc', background:'#f8f7f4' }}>
+                    <button className="btn-dark" style={{ padding:'9px 20px', fontSize:13, borderRadius:9 }}>+ Add New Lead</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* PROPERTY DETAIL MODAL */}
+          {selected && (
+            <div className="overlay" onClick={() => setSelected(null)}>
+              <div onClick={e => e.stopPropagation()} style={{ background:'white', borderRadius:18, maxWidth:580, width:'100%', maxHeight:'88vh', overflow:'auto' }}>
+                <div style={{ height:190, background:propGrad(selected.id), borderRadius:'18px 18px 0 0', position:'relative', display:'flex', alignItems:'flex-end', padding:18 }}>
+                  <button onClick={() => setSelected(null)} style={{ position:'absolute', top:14, right:14, background:'rgba(0,0,0,.4)', border:'none', color:'white', width:32, height:32, borderRadius:'50%', cursor:'pointer', fontSize:18, display:'flex', alignItems:'center', justifyContent:'center' }}>×</button>
+                  <span style={{ background:statusColor(selected.status), color:'white', fontSize:12, padding:'4px 12px', borderRadius:7, fontWeight:700 }}>{selected.status}</span>
+                </div>
+                <div style={{ padding:24 }}>
+                  <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:12, marginBottom:6 }}>
+                    <h2 style={{ fontFamily:"'Cormorant Garamond',serif", fontSize:26, fontWeight:700, color:'#0f172a', lineHeight:1.2 }}>{selected.title}</h2>
+                    <span style={{ fontSize:22, fontWeight:800, color:'#b07d2a', whiteSpace:'nowrap' }}>{selected.priceDisplay}</span>
+                  </div>
+                  <p style={{ color:'#64748b', fontSize:14, marginBottom:18 }}>📍 {selected.location}</p>
+                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:10, marginBottom:18 }}>
+                    {[['Property Type',selected.type],['Configuration',selected.bhk+' BHK'],['Built-up Area',selected.area+' sq.ft'],['Possession',selected.possession],['Builder/Dev',selected.builder],['Facing',selected.facing]].map(([k,v]) => (
+                      <div key={k} style={{ background:'#f8f7f4', borderRadius:9, padding:'10px 14px', border:'1px solid #e8e4dc' }}>
+                        <div style={{ fontSize:11, color:'#94a3b8', fontWeight:600, textTransform:'uppercase', letterSpacing:.5, marginBottom:3 }}>{k}</div>
+                        <div style={{ fontSize:14, fontWeight:700, color:'#1e293b' }}>{v}</div>
+                      </div>
+                    ))}
+                  </div>
+                  {selected.amenities && selected.amenities.length > 0 && (
+                    <div style={{ marginBottom:20 }}>
+                      <p style={{ fontSize:12, color:'#94a3b8', fontWeight:600, textTransform:'uppercase', letterSpacing:.5, marginBottom:8 }}>Amenities</p>
+                      <div style={{ display:'flex', flexWrap:'wrap', gap:7 }}>
+                        {selected.amenities.map(a => (
+                          <span key={a} style={{ background:'#ecfdf5', color:'#065f46', fontSize:12, padding:'4px 11px', borderRadius:7, fontWeight:600, border:'1px solid #bbf7d0' }}>✓ {a}</span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:10 }}>
+                    <button className="btn-dark" style={{ padding:'11px 0', borderRadius:10, fontSize:13 }}>📞 Call Now</button>
+                    <button className="btn-gold" style={{ padding:'11px 0', borderRadius:10, fontSize:13 }}>💬 WhatsApp</button>
+                    <button onClick={() => { setSelected(null); setEnquireModal(selected); }} style={{ background:'white', color:'#0f172a', border:'2px solid #0f172a', padding:'11px 0', borderRadius:10, fontSize:13, cursor:'pointer', fontWeight:600, fontFamily:'inherit' }}>📋 Enquire</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ENQUIRE MODAL */}
+          {enquireModal && (
+            <div className="overlay" onClick={() => { setEnquireModal(null); setEnquireSuccess(false); }}>
+              <div onClick={e => e.stopPropagation()} style={{ background:'white', borderRadius:18, maxWidth:420, width:'100%', padding:28 }}>
+                {enquireSuccess ? (
+                  <div style={{ textAlign:'center', padding:'20px 0' }}>
+                    <div style={{ fontSize:52, marginBottom:14 }}>✅</div>
+                    <h3 style={{ fontFamily:"'Cormorant Garamond',serif", fontSize:24, color:'#0f172a', marginBottom:8 }}>Enquiry Submitted!</h3>
+                    <p style={{ color:'#64748b', fontSize:14 }}>Our team will contact you within 24 hours regarding <strong>{enquireModal.title}</strong>.</p>
+                  </div>
+                ) : (
+                  <div>
+                    <div style={{ display:'flex', justifyContent:'space-between', marginBottom:18 }}>
+                      <div>
+                        <h3 style={{ fontFamily:"'Cormorant Garamond',serif", fontSize:22, fontWeight:700, color:'#0f172a' }}>Enquire About Property</h3>
+                        <p style={{ fontSize:12, color:'#94a3b8', marginTop:3 }}>{enquireModal.title}</p>
+                      </div>
+                      <button onClick={() => setEnquireModal(null)} style={{ background:'none', border:'none', fontSize:20, cursor:'pointer', color:'#94a3b8', lineHeight:1 }}>×</button>
+                    </div>
+                    {[
+                      { label:'Your Name *', key:'name', type:'text', placeholder:'Rahul Sharma' },
+                      { label:'Phone Number *', key:'phone', type:'tel', placeholder:'+91 98765 43210' },
+                    ].map(({ label, key, type, placeholder }) => (
+                      <div key={key} style={{ marginBottom:14 }}>
+                        <label style={{ fontSize:12, color:'#64748b', display:'block', marginBottom:5, fontWeight:600 }}>{label}</label>
+                        <input type={type} placeholder={placeholder} value={enquireForm[key]} onChange={e => setEnquireForm(f => ({...f,[key]:e.target.value}))}
+                          style={{ width:'100%', border:'1.5px solid #e2e8f0', borderRadius:9, padding:'10px 13px', fontSize:14, color:'#1e293b' }} />
+                      </div>
+                    ))}
+                    <div style={{ marginBottom:18 }}>
+                      <label style={{ fontSize:12, color:'#64748b', display:'block', marginBottom:5, fontWeight:600 }}>Message</label>
+                      <textarea placeholder="I'm interested in this property..." value={enquireForm.message} onChange={e => setEnquireForm(f => ({...f,message:e.target.value}))}
+                        rows={3} style={{ width:'100%', border:'1.5px solid #e2e8f0', borderRadius:9, padding:'10px 13px', fontSize:14, color:'#1e293b', resize:'vertical' }} />
+                    </div>
+                    <button className="btn-gold" onClick={submitEnquire} style={{ width:'100%', padding:'12px', borderRadius:10, fontSize:15 }}>Send Enquiry →</button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* ADD LISTING MODAL */}
+          {showAdd && (
+            <div className="overlay" onClick={() => setShowAdd(false)}>
+              <div onClick={e => e.stopPropagation()} style={{ background:'white', borderRadius:18, maxWidth:520, width:'100%', padding:28, maxHeight:'90vh', overflow:'auto' }}>
+                <div style={{ display:'flex', justifyContent:'space-between', marginBottom:22 }}>
+                  <h3 style={{ fontFamily:"'Cormorant Garamond',serif", fontSize:24, fontWeight:700, color:'#0f172a' }}>Add New Listing</h3>
+                  <button onClick={() => setShowAdd(false)} style={{ background:'none', border:'none', fontSize:22, cursor:'pointer', color:'#94a3b8' }}>×</button>
+                </div>
+                <div style={{ display:'grid', gap:14 }}>
+                  {[
+                    { label:'Property Title *', key:'title', type:'text', ph:'e.g. Spacious 3BHK Sea-View Apartment' },
+                    { label:'Location / Locality *', key:'location', type:'text', ph:'e.g. Bandra West, Mumbai' },
+                    { label:'Builder / Developer', key:'builder', type:'text', ph:'e.g. Lodha Group' },
+                    { label:'Area (sq.ft)', key:'area', type:'number', ph:'1500' },
+                    { label:'Price (₹ in numbers)', key:'price', type:'number', ph:'e.g. 15000000 for ₹1.5 Cr' },
+                    { label:'Possession Date', key:'possession', type:'text', ph:'e.g. Dec 2025 or Immediate' },
+                  ].map(({ label, key, type, ph }) => (
+                    <div key={key}>
+                      <label style={{ fontSize:12, color:'#64748b', display:'block', marginBottom:5, fontWeight:600 }}>{label}</label>
+                      <input type={type} placeholder={ph} value={form[key]} onChange={e => setForm(n => ({...n,[key]:e.target.value}))}
+                        style={{ width:'100%', border:'1.5px solid #e2e8f0', borderRadius:9, padding:'10px 13px', fontSize:14, color:'#1e293b' }} />
+                    </div>
+                  ))}
+                  <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:12 }}>
+                    {[
+                      { label:'Property Type', key:'type', options:['Apartment','Flat','Builder Floor','Villa','Bungalow'] },
+                      { label:'BHK', key:'bhk', options:[1,2,3,4,5,6] },
+                      { label:'Status', key:'status', options:['New Launch','Ready to Move','Under Construction','Resale'] },
+                    ].map(({ label, key, options }) => (
+                      <div key={key}>
+                        <label style={{ fontSize:12, color:'#64748b', display:'block', marginBottom:5, fontWeight:600 }}>{label}</label>
+                        <select value={form[key]} onChange={e => setForm(n => ({...n,[key]:e.target.value}))} style={{ width:'100%', border:'1.5px solid #e2e8f0', borderRadius:9, padding:'10px 10px', fontSize:13, color:'#1e293b', background:'white' }}>
+                          {options.map(o => <option key={o} value={o}>{key==='bhk'?o+' BHK':o}</option>)}
+                        </select>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div style={{ display:'flex', gap:10, marginTop:22 }}>
+                  <button onClick={() => setShowAdd(false)} style={{ flex:1, background:'white', color:'#64748b', border:'1.5px solid #e2e8f0', padding:'11px', borderRadius:10, fontSize:14, cursor:'pointer', fontFamily:'inherit', fontWeight:600 }}>Cancel</button>
+                  <button className="btn-gold" onClick={addListing} style={{ flex:2, padding:'11px', borderRadius:10, fontSize:14 }}>✓ Add Listing</button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
